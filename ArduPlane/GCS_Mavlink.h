@@ -14,6 +14,7 @@ public:
     using GCS_MAVLINK::GCS_MAVLINK;
 
     uint8_t sysid_my_gcs() const override;
+    void send_my_altitude() const; 
 
 protected:
 

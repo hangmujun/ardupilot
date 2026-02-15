@@ -460,6 +460,10 @@ bool GCS_MAVLINK_Plane::try_send_message(enum ap_message id)
         send_hygrometer();
 #endif
         break;
+    case MSG_MY_ALTITUDE:
+        check_payload_size(50);   // 确保有足够发送空间
+        send_my_altitude();
+        break;
 
     default:
         return GCS_MAVLINK::try_send_message(id);
@@ -677,6 +681,7 @@ static const ap_message STREAM_EXTRA1_msgs[] = {
 #if AP_AIRSPEED_HYGROMETER_ENABLE
     MSG_HYGROMETER,
 #endif
+    MSG_MY_ALTITUDE
 };
 static const ap_message STREAM_EXTRA2_msgs[] = {
     MSG_VFR_HUD

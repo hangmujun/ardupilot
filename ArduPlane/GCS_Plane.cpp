@@ -6,6 +6,17 @@ uint8_t GCS_Plane::sysid_this_mav() const
     return plane.g.sysid_this_mav;
 }
 
+void GCS_MAVLINK_Plane::send_my_altitude() const
+{
+    float altitude = 0.0f;
+    AP_AHRS &ahrs = AP::ahrs();
+    Location loc;
+    if (ahrs.get_location(loc)) {
+        altitude = loc.alt * 0.01f;   // 厘米转米
+    }
+    send_text(MAV_SEVERITY_INFO, "My Altitude: %.2f m", altitude);
+}
+
 void GCS_Plane::update_vehicle_sensor_status_flags(void)
 {
     // reverse thrust
