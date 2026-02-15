@@ -8,12 +8,20 @@ uint8_t GCS_Plane::sysid_this_mav() const
 
 void GCS_MAVLINK_Plane::send_my_altitude() const
 {
+    static uint32_t last_send_ms = 0;
+    uint32_t now = AP_HAL::millis();
+    if (now - last_send_ms < 1000) {
+        return;  // 未满1秒，不发送
+    }
+    last_send_ms = now;
+
     float altitude = 0.0f;
     AP_AHRS &ahrs = AP::ahrs();
     Location loc;
     if (ahrs.get_location(loc)) {
         altitude = loc.alt * 0.01f;   // 厘米转米
     }
+
     send_text(MAV_SEVERITY_INFO, "My Altitude: %.2f m", altitude);
 }
 

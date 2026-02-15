@@ -1673,6 +1673,9 @@ bool GCS_MAVLINK::set_ap_message_interval(enum ap_message id, uint16_t interval_
             interval_ms = 1000;
         }
     }
+    if (id == MSG_MY_ALTITUDE) {
+        GCS_SEND_TEXT(MAV_SEVERITY_INFO, "set_ap_message_interval for MY_ALTITUDE: %u ms", interval_ms);
+    } //DEBUG
 
 #if AP_SCHEDULER_ENABLED
     interval_ms = cap_message_interval(interval_ms);
